@@ -1,14 +1,23 @@
 {
   "note": "Example only: copy to variants/<company>.json and edit. Free text, never printed.",
   "location": "Springfield, USA",
-  "skillsLine": "TypeScript, JavaScript, React, Node.js, Python, SQL",
+  "lead": "fde",
   "jobs": {
     "Mesa Cloud, Inc.": {
-      "chips": ["Python", "FastAPI", "PostgreSQL", "AWS"],
-      "unifiedScope": "Data Platform Engineering",
-      "bullets": {
-        "Cloud Infrastructure": "Ran the services on AWS Elastic Beanstalk with network policies per environment."
-      }
+      "about": "Student data platform for US school districts, on AWS.",
+      "projects": [
+        "Configuration-based flag-detection service",
+        {
+          "title": "Flag checks rewritten from SQL to dataframes",
+          "sections": [
+            {
+              "label": "Built",
+              "text": "Every flag check rewritten from long-running SQL into pandas and NumPy units run by parallel asynchronous workers on AWS."
+            }
+          ]
+        },
+        "Test system and CI/CD built from zero"
+      ]
     }
   }
 }

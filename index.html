@@ -2,719 +2,172 @@
 <html lang="en">
     <head>
         <meta charset="utf-8" />
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-        <title>Andrea de Candia - Product Engineer - Resume</title>
+        <title>Andrea de Candia - Resume</title>
         <meta name="author" content="Andrea de Candia" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-        <!-- Fonts -->
-        <link
-            href="https://fonts.googleapis.com/css?family=Nunito&display=swap"
-            rel="stylesheet"
-        />
-        <link
-            href="https://fonts.googleapis.com/css?family=Montserrat&display=swap"
-            rel="stylesheet"
-        />
+        <!-- The one-column resume. Every text comes from resume.json (see README.md); this file
+             is layout only. The earlier two-column design is index-two-column.html. -->
 
-        <!-- UnoCSS Runtime -->
-        <script src="https://cdn.jsdelivr.net/npm/@unocss/runtime"></script>
-        <script>
-            window.__unocss = {
-                theme: {
-                    fontFamily: {
-                        nunito: ["Nunito", "sans-serif"],
-                        montserrat: ["Montserrat", "sans-serif"],
-                        system: ["system-ui", "sans-serif"],
-                    },
-                    colors: {
-                        navy: "#000080",
-                    },
-                },
-            };
-        </script>
+        <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700,800&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:700,800&display=swap" rel="stylesheet" />
 
         <!-- Petite-Vue -->
         <script src="https://unpkg.com/petite-vue"></script>
 
         <style>
-            /* RULE (PDF text layer): nothing that holds text may be positioned (position:
-               relative/absolute/fixed/sticky, also on an ancestor) or have opacity below 1.
-               Chromium writes the PDF's text in paint order, and positioned or translucent
-               boxes are painted after everything else: their text lands at the end of the
-               text layer (and translucent text in a separate group), so software reading the
-               PDF sees bullets detached from their jobs and the name after the work history.
-               For a lighter ink use an rgba() color; to place something, use flex or grid.
-               ./check-extract.sh verifies the reading order after every print. */
+            /* Letter pages. The first has no top margin: the dark band starts at the paper's edge. */
+            @page { size: letter; margin: 0.42in 0 0.4in; }
+            @page :first { margin-top: 0; }
 
-            /* Essential styles that can't be done with UnoCSS */
-            html,
-            body {
-                margin: 0;
-                padding: 0;
-                width: 100%;
-                height: 100%;
-            }
+            /* READING ORDER. Chromium writes a PDF's text in paint order, and software that reads
+               resumes takes it in that order. A positioned box (position, transform, opacity,
+               filter) is painted after everything that is not, so its text would be read last.
+               Nothing that holds text is positioned here; the teal bar beside a project is a
+               border, not a positioned box. check-extract.sh reads every print back. */
 
-            * {
-                list-style: none;
+            html, body { margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            body { font-family: "Nunito", sans-serif; font-size: 11.9px; line-height: 1.32; color: #1a1a1a; }
+            [v-cloak] { display: none; }
+            @media screen {
+                html { background: #e5e7eb; }
+                body { width: 8.5in; margin: 0 auto; padding-bottom: 0.4in; background: #fff; }
             }
+            .load-error { margin: 2em 3.4em; padding: 1em; border: 2px solid #b91c1c; color: #b91c1c; font-weight: 800; }
+            p { margin: 0; }
+            .nw { white-space: nowrap; }
 
-            ul {
-                padding: 0;
-                margin: 0;
-            }
+            /* Header: dark band, the QR tile hanging over its lower edge, stat tiles below */
+            header { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.6em; align-items: start; background: #134e4a; color: #fff; padding: 1.9em 3.4em 1.5em; }
+            header h1 { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 2.8em; letter-spacing: -0.01em; margin: 0; line-height: 1.05; }
+            header a { color: inherit; text-decoration: none; }
+            header .role { color: #5eead4; font-weight: 800; font-size: 1.2em; margin: 0.3em 0 0.85em; }
+            header .links { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0.5em 1.8em; margin: 0; padding: 0; list-style: none; font-weight: 600; }
+            header .links li { display: flex; align-items: center; gap: 0.5em; margin: 0; white-space: nowrap; }
+            /* An icon is its file used as a mask over the text color, so one file serves any color */
+            .ico { display: inline-block; flex: none; width: 1.15em; height: 1.15em; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+            header .links .ico { color: #5eead4; }
+            /* The slot is shorter than the tile, which overflows it downwards, over the band's edge */
+            header .slot { width: 13.6em; height: 7.6em; margin-top: -0.6em; }
+            /* A seventh contact (the location) makes a third row: the band's spacing tightens by
+               that row's height, so the band stays as tall and the page breaks do not move */
+            header.rows-3 { padding-top: 1.2em; padding-bottom: 1.1em; }
+            header.rows-3 .role { margin-bottom: 0.55em; }
+            header.rows-3 .links { row-gap: 0.3em; }
+            header.rows-3 .slot { margin-top: 0.1em; }
+            /* The two-page cut (variants/two-page.json, "pages": 2) is set a little smaller */
+            body.pages-2 { font-size: 11.6px; }
+            .qr { display: block; width: 13.6em; padding: 0.45em; background: #fff; border-radius: 1em; box-shadow: 0 0.4em 1.2em rgba(0, 0, 0, 0.28); box-sizing: border-box; text-decoration: none; }
+            .qr svg { display: block; width: 100%; height: auto; }
+            header .hint { display: block; margin-top: 0.75em; color: #0f766e; font-size: 0.72em; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; text-align: center; }
+            .strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.55em; margin: 0.8em 18.6em 0 3.4em; min-height: 3.9em; }
+            .stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35em; margin: 0; padding: 0.6em 0.4em 0.55em; background: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 0.6em; color: #0f766e; font-weight: 700; font-size: 0.8em; line-height: 1.15; text-align: center; }
+            .stat .top { display: flex; align-items: center; justify-content: center; gap: 0.55em; height: 2.15em; }
+            .stat .ico { color: #14b8a6; }
+            .stat b { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 2.6em; line-height: 0.85; color: #134e4a; }
 
-            strong {
-                font-weight: bold;
-            }
-
-            /* Font family override */
-            body {
-                font-family: "Nunito", sans-serif !important;
-                font-size: 0.90em !important;
-                font-weight: 400 !important;
-                line-height: 1.35;
-                background: #fff;
-                color: #333;
-            }
-
-            .resume-app {
-                width: 100%;
-                min-height: 100vh;
-            }
-
-            .resume-columns {
-                display: flex;
-                width: 100%;
-                min-height: 100vh;
-                align-items: stretch;
-            }
-
-            .main-column {
-                width: 72%;
-                box-sizing: border-box;
-                padding: 1em 1.2em 1em 1.2em;
-                border-left: 1px solid rgba(0, 0, 0, 0.05);
-            }
-
-            /* Fix link colors in main column */
-            .main-column a {
-                color: #0f766e !important;
-                text-decoration-thickness: 1px;
-                text-underline-offset: 2px;
-            }
-
-            .sidebar {
-                order: -1;
-                width: 28%;
-                box-sizing: border-box;
-                background: #14b8a6;
-                color: #fff;
-                padding: 0.6em 0;
-                padding-left: 0.8em;
-                padding-right: 0.8em;
-                /* no position: a positioned box is painted after everything else, which put the
-                   sidebar's text after the whole main column in the PDF's text layer */
-            }
-
-            .sidebar a {
-                color: #fff !important;
-            }
-
-            .sidebar .contact-link {
-                text-decoration: none !important;
-            }
-
-            .sidebar .name-link {
-                text-decoration: none !important;
-            }
-
-            /* QR tile: the full width of the sidebar column, square */
-            .qr-tile {
-                display: block;
-                width: 100%;
-                aspect-ratio: 1;
-                margin-bottom: 1em;
-                background: #fff;
-                border-radius: 14px;
-                overflow: hidden;
-                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-            }
-
-            /* The QR's box: the hint hangs below it without taking space */
-            .qr-wrap {
-                margin-bottom: 1em;
-            }
-            /* QR, name, title stacked in a grid; the hint shares the name's cell */
-            .sidebar .info {
-                display: grid;
-                grid-template-columns: minmax(0, 1fr);
-            }
-            .sidebar .info > h1 {
-                grid-row: 2;
-                grid-column: 1;
-                margin-top: 0; /* grid margins don't collapse: the QR's 1em already covers it */
-            }
-            .sidebar .info > .sidebar-title {
-                grid-row: 3;
-                margin-top: 0;
-            }
-            .qr-wrap .qr-tile {
-                margin-bottom: 0;
-            }
-            .sidebar .qr-hint {
-                /* just under the QR's bottom-right corner, right of the name, out of the flow */
-                grid-row: 2;
-                grid-column: 1;
-                justify-self: end;
-                align-self: start;
-                /* 4px under the QR: back up over the QR's 1em bottom margin (1em there = 1/0.66em here) */
-                margin-top: calc(4px - 1.51515em);
-                display: inline-flex;
-                align-items: center;
-                gap: 0.25em;
-                padding: 0.08em 0.5em 0.08em 0.4em;
-                border-radius: 999px;
-                background: #134e4a;
-                color: #fff !important;
-                font-size: 0.66em;
-                font-weight: 700;
-                line-height: 1.35;
-                letter-spacing: 0.02em;
-                text-decoration: none !important;
-                white-space: nowrap;
-            }
-            .qr-hint svg {
-                width: 0.9em;
-                height: 0.9em;
-            }
-
-            /* The website row stands out: it is the link worth clicking */
-            .sidebar .contact-link.site-link {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.3em;
-                margin: -0.12em 0 -0.12em -0.45em;
-                padding: 0.12em 0.55em 0.12em 0.45em;
-                border-radius: 999px;
-                background: #fff;
-                color: #134e4a !important;
-                font-weight: 700;
-            }
-            .sidebar li.site-row {
-                align-items: center;
-            }
-            .site-link svg {
-                width: 0.8em;
-                height: 0.8em;
-            }
-
-            .qr-tile svg {
-                display: block;
-                width: 100%;
-                height: 100%;
-            }
-
-            .sidebar h2 {
-                border-bottom: 1.5px solid rgba(255, 255, 255, 0.3);
-                <!-- font-size: 1.05em; -->
-                letter-spacing: 0.05em;
-            }
-
-
-            .sidebar .about-text {
-                font-size: 1.1em;
-                line-height: 1.4;
-                color: rgba(255, 255, 255, 0.95);
-            }
-
-            /* Links & Contact: one size for every row (site pill, LinkedIn, GitHub, email,
-               phone, location), each on one line. 0.98em is the largest at which the longest
-               row, linkedin.com/in/a-decandia, fits the column (it fills it at 0.989em; the
-               email is next; the site pill, bold with its arrow, has room to spare). */
-            .sidebar .contact-link, .sidebar .project-link {
-                font-size: 0.98em;
-                color: rgba(255, 255, 255, 0.9) !important;
-                white-space: nowrap;
-            }
-
-            .sidebar .ink-90, .sidebar .sidebar-title {
-                color: rgba(255, 255, 255, 0.9);
-            }
-            .sidebar .ink-80 {
-                color: rgba(255, 255, 255, 0.8);
-            }
-
-            .sidebar .degree-item {
-                font-size: 1em;
-                margin-bottom: 0.4em;
-            }
-
-            .sidebar .school-name {
-                font-size: 1.15em;
-                font-weight: 700;
-            }
-
-            /* Counter pills (resume.stats): a grid of 3 equal pills per row, wrapping;
-               icon + number on top, the caption under it */
-            .stat-pills {
-                display: grid;
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                grid-auto-rows: 1fr;
-                gap: 0.35em;
-                margin: 0.5em 0 0;
-            }
-
-            .stat-pill {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                padding: 0.4em 0.1em 0.32em;
-                border: 1px solid rgba(255, 255, 255, 0.35);
-                border-radius: 10px;
-                background: rgba(255, 255, 255, 0.14);
-                white-space: nowrap;
-                text-align: center;
-            }
-
-            .stat-main {
-                display: flex;
-                align-items: center;
-                gap: 0.25em;
-            }
-
-            .stat-value {
-                font-family: "Montserrat", sans-serif;
-                font-weight: 800;
-                font-size: 1.15em;
-                line-height: 1;
-                font-variant-numeric: tabular-nums;
-            }
-
-            .stat-plus {
-                font-size: 0.7em;
-                vertical-align: 0.3em;
-            }
-
-            .stat-caption {
-                margin-top: 0.25em;
-                font-size: 0.66em;
-                font-weight: 700;
-                line-height: 1;
-                color: rgba(255, 255, 255, 0.88);
-            }
-
-            .dept::before {
-                margin-left: 1em;
-                margin-right: 1em;
-                content: "  -  ";
-            }
-
-            .projects .icon {
-                display: none;
-            }
-
-            .work-experience-list > li {
-                margin-bottom: 0.9em;
-                padding-bottom: 0.5em;
-                border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-            }
-
-            .work-experience-list > li:last-child {
-                margin-bottom: 0;
-                padding-bottom: 0;
-                border-bottom: none;
-            }
-
-            .job-time {
-                color: rgba(0, 0, 0, 0.5);
-                font-weight: 600;
-                font-size: 0.85em;
-                font-variant-numeric: tabular-nums;
-                letter-spacing: 0.02em;
-            }
-
-            .job-heading {
-                font-size: 1.05em;
-                line-height: 1.2;
-            }
-
-            .job-title {
-                font-weight: 800;
-                color: #1a1a1a;
-            }
-
-            .job-company {
-                font-style: italic;
-                font-weight: 600;
-                color: #14b8a6;
-            }
-
-            .job-scope {
-                font-size: 0.82em;
-                font-weight: 600;
-                color: rgba(0, 0, 0, 0.45);
-                text-transform: uppercase;
-                letter-spacing: 0.03em;
-            }
-
-            .responsibility-item {
-                /* no position: positioned bullets were painted (and extracted) after every job's header and chips */
-                padding-left: 0.1em;
-                margin-bottom: 0.15em;
-                line-height: 1.25;
-                font-size: 0.92em;
-            }
-
-            /* The one-line Skills row opens the main column, above Work Experience; the last
-               job gives up its trailing margin for it */
-            .work-experience-list > li:last-child > ul:last-child {
-                margin-bottom: 0;
-            }
-            .skills-line {
-                margin: 0 0 0.45em;
-                padding-bottom: 0.35em;
-                border-bottom: 1px solid #e5e7eb;
-                font-size: 0.88em;
-                line-height: 1.3;
-                color: #333;
-            }
-            .skills-label {
-                font-weight: 800;
-                color: #0f766e;
-            }
-
-            .load-error {
-                margin: 0;
-                padding: 1em;
-                background: #b91c1c;
-                color: #fff;
-                font-weight: 700;
-            }
-
-            .job-tech-chips {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: flex-end;
-                gap: 0.3em;
-                margin-top: 0.4em;
-            }
-
-            .job-tech-chip {
-                display: inline-block;
-                padding: 0.2em 0.7em;
-                border: 1px solid rgba(20, 184, 166, 0.15);
-                border-radius: 6px;
-                background: rgba(20, 184, 166, 0.05);
-                color: #0f766e;
-                font-size: 0.85em;
-                font-weight: 700;
-                line-height: 1.2;
-            }
-
-            /* Print rules for conflicts */
-            @page {
-                margin: 0;
-            }
-
-            @media print {
-                html,
-                body {
-                    margin: 0 !important;
-                    padding: 0 !important;
-                    -webkit-print-color-adjust: exact;
-                    print-color-adjust: exact;
-                }
-
-                .resume-app,
-                .resume-columns {
-                    min-height: 100vh;
-                }
-
-                .about {
-                    <!-- font-size: 1em !important; -->
-                }
-
-                .picture img {
-                    width: 8em !important;
-                }
-
-                .technologies {
-                    margin-top: -0.5em !important;
-                    margin-bottom: 0 !important;
-                }
-
-                .technologies ul {
-                    margin-right: 2em !important;
-                    margin-bottom: 0em !important;
-                }
-            }
+            /* Body */
+            main { padding: 0 3.4em; }
+            h2 { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 1.15em; text-transform: uppercase; color: #0d9488; margin: 1.1em 0 0.45em; padding-bottom: 0.2em; border-bottom: 1px solid #d1d5db; break-after: avoid; }
+            .skills p { margin-bottom: 0.15em; }
+            .skills b, .label { font-weight: 800; color: #0f766e; }
+            .row { display: flex; align-items: baseline; justify-content: space-between; gap: 1em; }
+            .job { margin-bottom: 1em; }
+            .job > .row { break-after: avoid; }
+            h3 { font-size: 1.15em; font-weight: 800; margin: 0; }
+            .company { color: #0d9488; }
+            .time { color: rgba(0, 0, 0, 0.55); font-weight: 700; font-size: 0.9em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+            .about { font-style: italic; color: rgba(0, 0, 0, 0.7); margin: 0.1em 0 0.25em; break-after: avoid; }
+            ul.bullets { margin: 0.1em 0 0.3em; padding-left: 1.3em; break-after: avoid; }
+            ul.bullets li { margin-bottom: 0.1em; }
+            /* A project: never split across pages; the teal bar is its left border */
+            .project { margin: 0.6em 0 0 0.2em; padding: 0 0 0 0.9em; border-left: 0.2em solid #99f6e4; break-inside: avoid; }
+            h4 { font-size: 1.04em; font-weight: 800; margin: 0; }
+            h4 .at { font-weight: 700; color: #0d9488; }
+            .summary { font-style: italic; color: rgba(0, 0, 0, 0.7); margin: 0.05em 0 0.3em; }
+            .summary a { color: #0f766e; font-weight: 700; }
+            .line { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); column-gap: 0.6em; margin-bottom: 0.22em; }
+            .label { font-size: 0.8em; text-transform: uppercase; padding-top: 0.16em; }
+            .line.outcome { margin: 0 -0.5em 0.22em; padding: 0.15em 0.5em; background: #ecfdf8; border-radius: 0.3em; font-weight: 600; }
+            .line.tech { color: #0f766e; font-weight: 600; }
+            .project > :last-child { margin-bottom: 0; }
+            .project > .row + .line { margin-top: 0.22em; }
         </style>
     </head>
 
-    <body class="font-nunito w-full">
-        <div v-scope="ResumeApp()" @vue:mounted="loadResume" class="resume-app">
-            <p v-if="loadError" class="load-error" v-text="loadError"></p>
-            <!-- Column Container -->
-            <div class="resume-columns">
-                <!-- Side Column - Info -->
-                <div class="sidebar text-left">
-                    <section class="info pt-1 pb-1">
-                        <!-- QR code to the site (or a personal /r/<code> link), see qrTarget() -->
-                        <div v-if="qr.svg" class="qr-wrap">
-                            <a
-                                :href="qr.url"
-                                class="qr-tile"
-                                :title="qr.url"
-                                v-html="qr.svg"
-                            ></a>
-                        </div>
+    <body v-scope="ResumeApp()" @vue:mounted="loadResume()">
+        <p v-if="loadError" class="load-error" v-text="loadError"></p>
 
-                        <!-- Name -->
-                        <h1 class="mt-1  ml-1 mb-1 leading-tight text-[2.5em] font-montserrat font-extrabold tracking-tight text-left">
-                            <a
-                                :href="resume.personalInfo?.website"
-                                class="name-link"
-                                v-html="resume.personalInfo?.name"
-                            ></a>
-                        </h1>
+        <!-- One project: under an employer (Experience) or with its employer named (Additional projects) -->
+        <template id="project">
+            <div class="row">
+                <h4>{{ p.title }}<span v-if="p.company" class="at"> · {{ p.company }}</span></h4>
+                <span class="time">{{ p.time }}</span>
+            </div>
+            <p v-if="p.summary" class="summary"><span v-html="rich(p.summary)"></span> <a v-if="p.link" :href="p.link.href">{{ p.link.text }}</a></p>
+            <p v-for="s in p.sections" class="line" :class="{ outcome: s.label === 'Result' || s.label === 'Scale' }"><span class="label">{{ s.label }}</span> <span v-html="rich(s.text)"></span></p>
+            <p v-if="p.stack && p.stack.length" class="line tech"><span class="label">Tech</span> <span>{{ p.stack.join(", ") }}</span></p>
+        </template>
 
-                        <!-- Job Title -->
-                        <div
-                            class="italic font-medium text-[1.15em] text-left mb-2 ml-1 tracking-wide sidebar-title"
-                            v-text="resume.personalInfo?.title"
-                        ></div>
-
-                        <!-- Says the QR is a link too; sits under its bottom-right corner, beside the name
-                             (placed by the grid); after the name and title in the document order -->
-                        <a v-if="qr.svg" :href="qr.url" class="qr-hint"
-                            ><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.5V2M2.5 5.5 6 2l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Click or scan</a
-                        >
-
-                        <!-- Picture -->
-                        <div class="hidden pl-[2em] text-center" hidden>
-                            <img
-                                src="src/pro.jpg"
-                                alt="Picture"
-                                class="w-[15em] rounded-full"
-                            />
-                        </div>
-                    </section>
-
-                    <!-- About -->
-                    <section v-if="resume.about" class="text-left ml-1">
-                        <div class="about-text">
-                            <p class="mt-0" v-text="resume.about"></p>
-                        </div>
-                    </section>
-
-                    <!-- Contact -->
-                    <h2 class="font-montserrat font-medium uppercase">
-                        Links & Contact
-                    </h2>
-                    <section v-if="resume.contact" class="text-left mb-2 ml-2">
-                        <ul>
-                            <li
-                                v-for="(contactItem, index) in resume.contact"
-                                :key="index"
-                                class="flex items-start justify-start gap-[0.7em] text-left mb-2.5"
-                                :class="{ 'site-row': contactItem.icon === 'website-img' }"
-                                v-show="!contactItem.hidden"
-                            >
-                                <span
-                                    class="shrink-0"
-                                    :style="getIconStyle(contactItem.icon, { size: 1.1, white: true })"
-                                ></span>
-                                <!-- Every row is one run of text on one line (an email split over two
-                                     lines is read as two fragments by software) -->
-                                <span
-                                    v-if="!contactItem.href"
-                                    class="contact-link"
-                                    v-text="contactItem.text"
-                                ></span>
-                                <a
-                                    v-else-if="contactItem.icon === 'website-img'"
-                                    :href="contactItem.href"
-                                    class="contact-link site-link"
-                                    ><span v-text="contactItem.text"></span
-                                    ><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg
-                                ></a>
-                                <a
-                                    v-else
-                                    :href="contactItem.href"
-                                    class="contact-link"
-                                    v-text="contactItem.text"
-                                ></a>
-                            </li>
-                        </ul>
-                    </section>
-
-                    <!-- Education -->
-                    <h2 class="font-montserrat font-medium uppercase">
-                        Education
-                    </h2>
-                    <section v-if="resume.education" class="text-left mb-2">
-                        <div>
-                            <h3 class="school-name mb-1" v-text="resume.education.school"></h3>
-                            <div
-                                v-for="(degree, index) in resume.education.degrees"
-                                :key="index"
-                                class="degree-item italic ink-90"
-                                v-text="degree"
-                            ></div>
-                            <div class="mt-2 ml-2 text-[0.95em] leading-snug ink-80">
-                                <span v-text="resume.education.description"></span>
-                            </div>
-                        </div>
-                    </section>
-
-                    <!-- Products: counter pills from resume.stats.items (a pill whose value is 0 or
-                         empty is hidden). ?statsCaptions=0 drops the captions.
-                         resume.projects (the old product list) is kept in the JSON but no longer shown. -->
-                    <template v-if="stats.items.length">
-                        <h2 class="font-montserrat font-medium uppercase" v-text="stats.heading"></h2>
-                        <ul class="stat-pills mb-2">
-                            <li
-                                v-for="stat in stats.items"
-                                :key="stat.id"
-                                class="stat-pill"
-                                :title="stat.label"
-                            >
-                                <span class="sr-only" v-text="stat.label"></span>
-                                <span class="stat-main" aria-hidden="true">
-                                    <span :style="getIconStyle(stat.icon, { size: 1 })"></span>
-                                    <span class="stat-value"><span v-text="String(stat.value).replace(/\+$/, '')"></span><span v-if="String(stat.value).endsWith('+')" class="stat-plus">+</span></span>
-                                </span>
-                                <span
-                                    v-if="stats.captions && stat.caption"
-                                    class="stat-caption"
-                                    aria-hidden="true"
-                                    v-text="stat.caption"
-                                ></span>
-                            </li>
-                        </ul>
-                    </template>
-                </div>
-
-                <!-- Main Column - Work Experience -->
-                <div class="main-column text-left">
-                    <!-- Skills: one line above the jobs, from resume.json -> skillsLine (or the variant's) -->
-                    <p v-if="resume.skillsLine" class="skills-line"
-                        ><span class="skills-label">Skills:</span> <span v-text="resume.skillsLine"></span
-                    ></p>
-                    <!-- Work Experience -->
-                    <h2 class="text-[1.3em] font-montserrat font-extrabold uppercase tracking-tight mb-3 text-teal-600">Work Experience</h2>
-                    <ul
-                        class="work-experience-list text-left ml-0 mt-2 pl-0"
-                        v-if="resume.workExperience"
-                    >
-                        <li
-                            v-for="(job, index) in resume.workExperience"
-                            :key="index"
-                            v-show="!job.hidden"
-                        >
-                            <div
-                                class="flex items-baseline justify-between gap-4 mb-1 mr-4"
-                            >
-                                <h3 class="job-heading m-0">
-                                    <span
-                                        class="job-title"
-                                    ><span v-if="job.jobTitlePrefix && !job.hidePrefix" v-text="job.jobTitlePrefix + ' '"></span><span v-text="job.jobTitle"></span></span>
-                                </h3>
-                                <div class="flex items-baseline gap-3">
-                                    <span
-                                        v-if="job.company"
-                                        class="job-company"
-                                        v-text="job.company"
-                                    ></span>
-                                    <span
-                                        class="job-time m-0 text-right whitespace-nowrap"
-                                        v-text="job.time"
-                                    ></span>
-                                </div>
-                            </div>
-                            <div
-                                v-if="job.unifiedScope"
-                                class="job-scope mb-2"
-                                v-text="job.unifiedScope"
-                            ></div>
-                            <ul class="text-left mb-3 pl-0">
-                                <li
-                                    v-for="(responsibility, respIndex) in job.responsibilities"
-                                    :key="respIndex"
-                                    class="responsibility-item"
-                                >
-                                    <span
-                                        v-for="(line, lineIndex) in getResponsibilityLines(responsibility)"
-                                        :key="lineIndex"
-                                        v-text="line"
-                                    ></span>
-                                </li>
-                            </ul>
-                            <ul
-                                v-if="getJobTechList(job).length"
-                                class="job-tech-chips"
-                            >
-                                <li
-                                    v-for="(tech, techIndex) in getJobTechList(job)"
-                                    :key="techIndex"
-                                    class="job-tech-chip"
-                                    v-text="tech"
-                                ></li>
-                            </ul>
-                        </li>
+        <div v-if="ready" v-cloak>
+            <header :class="{ 'rows-3': contacts.length > 6 }">
+                <div>
+                    <h1><a :href="resume.personalInfo.website">{{ resume.personalInfo.name }}</a></h1>
+                    <p class="role">{{ titleLine }}</p>
+                    <ul class="links">
+                        <li v-for="c in contacts"><span class="ico" :style="{ '--i': `url(${icons[c.icon]})` }"></span><a v-if="c.href" :href="c.href">{{ c.text }}</a><span v-else>{{ c.text }}</span></li>
                     </ul>
                 </div>
-
-                <!-- Bottom Technologies Section -->
-                <section
-                    v-if="resume.technologies?.detailed"
-                    class="-mt-[0.5em] text-left w-full clear-both"
-                    hidden
-                >
-                    <h2
-                        class="mb-0 font-montserrat font-medium uppercase mb-[5px]"
-                    >
-                        Technologies
-                    </h2>
-                    <div
-                        class="mt-0 w-full flex justify-between flex-wrap text-[1.3em]"
-                    >
-                        <ul
-                            v-for="(techs, category) in resume.technologies.detailed"
-                            :key="category"
-                            class="mt-[1em] flex-1 mr-[2em] last:mr-0"
-                        >
-                            <li
-                                v-for="(tech, index) in techs"
-                                :key="index"
-                                class="flex items-center gap-2 mb-1"
-                            >
-                                <span :style="getIconStyle(tech)"></span>
-                                <span v-if="tech === 'Svelte / React'">
-                                    <span
-                                        :style="getIconStyle('React')"
-                                        class="inline-block mr-1"
-                                    ></span>
-                                    <span v-text="tech"></span>
-                                </span>
-                                <span v-else v-text="tech"></span>
-                            </li>
-                        </ul>
-                    </div>
-                </section>
+                <div class="slot">
+                    <a class="qr" :href="qr.url" v-html="qr.svg"></a>
+                    <a class="hint" :href="qr.url">Click or scan</a>
+                </div>
+            </header>
+            <div class="strip">
+                <p v-for="t in tiles" class="stat"><span class="top"><span class="ico" :style="t.style"></span><b>{{ t.value }}</b></span><span>{{ t.caption }}</span></p>
             </div>
+
+            <main>
+                <h2>Summary</h2>
+                <p v-html="rich(resume.summary)"></p>
+
+                <h2>Skills</h2>
+                <div class="skills">
+                    <p v-for="s in resume.skills"><b>{{ s.label }}:</b> <span v-html="rich(s.text)"></span></p>
+                </div>
+
+                <h2>Experience</h2>
+                <div v-for="job in resume.experience" class="job">
+                    <div class="row">
+                        <h3>{{ job.title }}, <span class="company">{{ job.company }}</span></h3>
+                        <span class="time">{{ job.time }}</span>
+                    </div>
+                    <p v-if="job.about" class="about" v-html="rich(job.about)"></p>
+                    <ul v-if="job.bullets && job.bullets.length" class="bullets">
+                        <li v-for="b in job.bullets" v-html="rich(b)"></li>
+                    </ul>
+                    <div v-for="project in job.projects" class="project" v-scope="Project(project)"></div>
+                </div>
+
+                <h2 v-if="resume.additionalProjects.length">Additional projects</h2>
+                <div v-for="project in resume.additionalProjects" class="project" v-scope="Project(project)"></div>
+
+                <h2>Education</h2>
+                <div class="row"><h3>{{ resume.education.school }}</h3></div>
+                <p>{{ resume.education.degrees.join(" · ") }}</p>
+                <p v-if="resume.education.coursework" class="about">{{ resume.education.coursework }}</p>
+            </main>
         </div>
 
-        <!-- QR encoder (Kazuhiko Arase's qrcode-generator 1.4.4, MIT), vendored -->
         <script src="src/vendor/qrcode.js"></script>
         <script>
             const QR_SITE = "https://www.andreadecandia.com";
             const QR_DEFAULT_COLOR = "#134e4a"; // teal-900, ~9.9:1 on white
             const QR_FALLBACK_COLOR = "#111111";
-            const QR_QUIET = 4; // quiet zone, in modules
+            const QR_QUIET = 4; // quiet zone the module coordinates are laid out with
+            // What the SVG shows of it: the code fills its white tile, whose padding is the rest
+            // of the quiet zone. (index-two-column.html shows all 4 modules.)
+            const QR_MARGIN = 1.5;
             // Logo-in-dots style (?qrShape=): finder eyes and the dark modules outside the shape
             const QR_EYE_COLOR = "#27272a"; // zinc-800
             const QR_OUTSIDE_COLOR = "#a1a1aa"; // zinc-400: light, so the logo stands out (scans less well when blurred)
@@ -944,7 +397,7 @@
                 }
 
                 return (
-                    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" ` +
+                    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${q - QR_MARGIN} ${q - QR_MARGIN} ${n + 2 * QR_MARGIN} ${n + 2 * QR_MARGIN}" ` +
                     `role="img" aria-label="QR code: ${escAttr(text)}">` +
                     `<rect width="${size}" height="${size}" fill="#fff"/>` +
                     (tintDots ? `<path fill="${tint}" d="${tintDots}"/>` : "") +
@@ -955,51 +408,105 @@
                 );
             }
 
-            // Swap a variant's overrides into the resume data (see loadResume). Throws on a
-            // company or scope the resume doesn't have, so a typo can't print the generic text.
+            // Tile icons (resume.json -> tiles[].icon): the file and its width / height, so every
+            // icon gets the same drawn height and sits the same distance from its number.
+            const TILE_ICONS = {
+                calendar: { src: "src/icons/tile-calendar.svg", aspect: 1 },
+                building: { src: "src/icons/tile-building.svg", aspect: 1 },
+                database: { src: "src/icons/tile-database.svg", aspect: 1 },
+                rocket: { src: "src/icons/tile-rocket.png", aspect: 0.665 },
+                pipeline: { src: "src/icons/tile-pipeline.svg", aspect: 1.25 },
+            };
+            const TILE_ICON_HEIGHT = 2.15, TILE_ICON_MAX_WIDTH = 2.7; // em
+
+            // Compounds that must not break at their hyphen
+            const NOWRAP = ["human-in-the-loop", "app-server"];
+
+            const escHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+            // What a variant may hold (tools/resume_data.py checks the same list before a print)
+            const VARIANT_KEYS = ["note", "pages", "location", "lead", "titles", "summary", "skills", "tiles", "jobs", "additionalProjects", "education"];
+            const VARIANT_JOB_KEYS = ["hidden", "title", "time", "about", "bullets", "projects"];
+
+            // Swap a variant's overrides into the resume data (see loadResume and
+            // variants/README.md). Throws on a company or project the resume doesn't have, so a
+            // typo can't print the generic text.
             function applyVariant(resume, variant, name) {
                 const fail = (msg) => {
                     throw new Error(`Variant "${name}": ${msg}`);
                 };
-                for (const [company, override] of Object.entries(variant.jobs || {})) {
-                    const job = (resume.workExperience || []).find((j) => j.company === company);
-                    if (!job) fail(`no job at "${company}" in resume.json`);
-                    if (Array.isArray(override.chips)) job.chips = override.chips;
-                    if (override.unifiedScope) job.unifiedScope = override.unifiedScope;
-                    for (const [scope, text] of Object.entries(override.bullets || {})) {
-                        const responsibility = (job.responsibilities || []).find((r) => r.scope === scope);
-                        if (!responsibility) fail(`"${company}" has no responsibility with scope "${scope}"`);
-                        responsibility.details = [text];
-                    }
+                const unknown = Object.keys(variant).filter((k) => !VARIANT_KEYS.includes(k));
+                if (unknown.length) fail(`unknown key(s) ${unknown.join(", ")}`);
+                // A project list: a title (that project as it is in resume.json) or an object
+                // (its fields over that project's, or a whole new project).
+                const projects = (items, base, where) =>
+                    items.map((item) => {
+                        const title = typeof item === "string" ? item : item.title;
+                        const found = base.find((p) => p.title === title);
+                        if (typeof item === "string") {
+                            if (!found) fail(`${where} has no project "${item}"`);
+                            return found;
+                        }
+                        if (!found && !(item.title && item.time && Array.isArray(item.sections))) {
+                            fail(`${where}: a new project needs title, time and sections ("${title}")`);
+                        }
+                        return { ...(found || {}), ...item };
+                    });
+                for (const key of ["titles", "summary", "skills", "tiles"]) {
+                    if (variant[key] !== undefined) resume[key] = variant[key];
                 }
-                if (variant.skillsLine) resume.skillsLine = variant.skillsLine;
+                for (const [company, override] of Object.entries(variant.jobs || {})) {
+                    const job = resume.experience.find((j) => j.company === company);
+                    if (!job) fail(`no job at "${company}" in resume.json`);
+                    const bad = Object.keys(override).filter((k) => !VARIANT_JOB_KEYS.includes(k));
+                    if (bad.length) fail(`"${company}": unknown key(s) ${bad.join(", ")}`);
+                    if (override.hidden) {
+                        resume.experience = resume.experience.filter((j) => j !== job);
+                        continue;
+                    }
+                    for (const key of ["title", "time", "about", "bullets"]) {
+                        if (override[key] !== undefined) job[key] = override[key];
+                    }
+                    if (override.projects) job.projects = projects(override.projects, job.projects || [], `"${company}"`);
+                }
+                if (variant.additionalProjects) {
+                    resume.additionalProjects = projects(variant.additionalProjects, resume.additionalProjects || [], "additionalProjects");
+                }
+                if (variant.education) resume.education = { ...resume.education, ...variant.education };
+            }
+
+            function Project(p) {
+                return { $template: "#project", p };
             }
 
             function ResumeApp() {
                 return {
+                    ready: false,
                     resume: {},
                     loadError: "",
                     icons: {},
+                    titleLine: "",
+                    contacts: [],
+                    tiles: [],
                     qr: { url: "", svg: "" },
-                    stats: { heading: "", items: [], captions: true },
+
+                    // Text as HTML: escaped, with the NOWRAP compounds kept on one line
+                    rich(text) {
+                        let html = escHtml(text);
+                        for (const word of NOWRAP) html = html.split(word).join(`<span class="nw">${word}</span>`);
+                        return html;
+                    },
 
                     async loadResume() {
                         try {
-                            const [resumeResponse, iconsResponse] =
-                                await Promise.all([
-                                    fetch("./resume.json"),
-                                    fetch("./icons.json"),
-                                ]);
+                            const [resumeResponse, iconsResponse] = await Promise.all([fetch("./resume.json"), fetch("./icons.json")]);
                             const resume = await resumeResponse.json();
                             this.icons = await iconsResponse.json();
-
-                            // Handle tracking parameters from URL
                             const urlParams = new URLSearchParams(window.location.search);
 
                             // ?variant=<name> prints a tailored version: variants/<name>.json
-                            // (gitignored, one file per application) replaces a job's chip row,
-                            // single bullets (keyed by the responsibility's `scope`), its
-                            // unifiedScope, the Skills line, and may set a location. The generic
+                            // replaces the title line, the summary, skills, tiles, a job's about
+                            // line, bullets and projects, and may set a location. The generic
                             // text stays in resume.json; what a variant replaces is swapped out
                             // here, before anything renders, so it is not in the page or the PDF.
                             // A variant that can't be applied stops the page: see variants/README.md.
@@ -1017,20 +524,18 @@
                                 applyVariant(resume, variant, variantName);
                             }
                             document.documentElement.dataset.variant = variant ? variantName : "";
-                            this.resume = resume;
-                            const ref = urlParams.get("ref");
-                            const job = urlParams.get("job");
+                            resume.additionalProjects = resume.additionalProjects || [];
 
-                            // Products pills, after Education: hidden while a value is 0 or empty
-                            this.stats = {
-                                heading: this.resume.stats?.heading || "Products",
-                                items: (this.resume.stats?.items || []).filter(
-                                    (s) => s.value !== undefined && s.value !== null && !/^\s*0*\s*$/.test(String(s.value)),
-                                ),
-                                captions: urlParams.get("statsCaptions") !== "0",
-                            };
+                            // Title line: resume.titles, or another order of them from
+                            // resume.leads with ?lead=<name> (ref-print.sh --lead) or a variant's
+                            // `lead`. A variant's own `titles` is taken as written.
+                            const lead = variant?.titles ? "" : urlParams.get("lead") || variant?.lead || "";
+                            if (lead && !resume.leads?.[lead]) {
+                                throw new Error(`Lead "${lead}" is not in resume.json -> leads (have: ${Object.keys(resume.leads || {}).join(", ") || "none"})`);
+                            }
+                            this.titleLine = (lead ? resume.leads[lead] : resume.titles).join(" · ");
 
-                            // QR in the top-left: ?code=, ?ref=, ?qrColor=, ?qrShape=
+                            // QR: ?code=, ?ref=, ?qrColor=, ?qrShape=
                             const qrUrl = qrTarget(urlParams);
                             this.qr = {
                                 url: qrUrl,
@@ -1041,27 +546,17 @@
                                 }),
                             };
 
-                            // ?region=eu prints the European version (cv.pdf): contact
-                            // entries tagged with a region show only in that version.
+                            // ?region=eu prints the European version (cv.pdf): contact entries
+                            // tagged with a region show only in that version, so one phone
+                            // number, never both, then that region's citizenship line.
                             const region = urlParams.get("region") || "us";
-                            this.resume.contact = (this.resume.contact || []).filter(
-                                (c) => !c.region || c.region === region,
-                            );
-
-                            // LinkedIn reads as its whole address (linkedin.com/in/...), so
-                            // software reading the text finds a profile URL, not a bare handle.
-                            this.resume.contact
-                                .filter((c) => c.icon === "linkedin-img" && c.href)
-                                .forEach((c) => {
-                                    c.text = c.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-                                });
+                            const contacts = (resume.contact || []).filter((c) => !c.region || c.region === region).map((c) => ({ ...c }));
+                            if (resume.citizenship?.[region]) contacts.push({ icon: "passport", text: resume.citizenship[region] });
 
                             // Location: not on the resume unless asked for, with ?location=
                             // (free text) or a variant's `location`. Not asked -> no row at all.
                             const location = (urlParams.get("location") || variant?.location || "").trim();
-                            if (location) {
-                                this.resume.contact.push({ icon: "location-img", text: location });
-                            }
+                            if (location) contacts.push({ icon: "location-img", text: location });
 
                             // With a job link (?code=k7q), the site link and the name point to
                             // it too, as the QR code does. The text stays the bare domain: nobody
@@ -1069,146 +564,45 @@
                             const code = urlParams.get("code");
                             if (code && /^[a-z0-9]{3}$/.test(code)) {
                                 const jobLink = `${QR_SITE}/r/${code}`;
-                                this.resume.contact
-                                    .filter((c) => c.icon === "website-img")
-                                    .forEach((c) => {
-                                        c.href = jobLink;
-                                        c.text = "andreadecandia.com";
-                                    });
-                                if (this.resume.personalInfo) this.resume.personalInfo.website = jobLink;
+                                contacts.filter((c) => c.icon === "website-img").forEach((c) => (c.href = jobLink));
+                                resume.personalInfo.website = jobLink;
                             }
 
-                            const updateLinks = (obj) => {
-                                if (obj.href && /andrea-dev\.com|andreadecandia\.com/.test(obj.href)) {
-                                    if (ref) {
-                                        const sep = obj.href.includes("?") ? "&" : "?";
-                                        obj.href += `${sep}utm_campaign=${ref}`;
-                                    }
-                                    if (job) {
-                                        const sep = obj.href.includes("?") ? "&" : "?";
-                                        // Use encodeURIComponent for the job URL
-                                        obj.href += `${sep}utm_content=${encodeURIComponent(job)}`;
-                                    }
-                                }
+                            // ?ref= / ?job= (utm-print.sh): campaign tags on the links to the site
+                            const ref = urlParams.get("ref");
+                            const job = urlParams.get("job");
+                            const tag = (href) => {
+                                if (!href || !/andreadecandia\.com/.test(href)) return href;
+                                if (ref) href += `${href.includes("?") ? "&" : "?"}utm_campaign=${encodeURIComponent(ref)}`;
+                                if (job) href += `${href.includes("?") ? "&" : "?"}utm_content=${encodeURIComponent(job)}`;
+                                return href;
                             };
-
                             if (ref || job) {
-                                if (this.resume.contact) {
-                                    this.resume.contact.forEach(updateLinks);
-                                }
-                                if (this.resume.personalInfo?.website) {
-                                    // Wrap in object to use the same helper
-                                    const mockObj = { href: this.resume.personalInfo.website };
-                                    updateLinks(mockObj);
-                                    this.resume.personalInfo.website = mockObj.href;
-                                }
+                                contacts.forEach((c) => (c.href = tag(c.href)));
+                                resume.personalInfo.website = tag(resume.personalInfo.website);
                             }
 
-                            console.log("Resume loaded:", this.resume);
-                            console.log("Icons loaded:", this.icons);
+                            this.contacts = contacts;
+                            if (variant?.pages) document.body.classList.add(`pages-${variant.pages}`);
+                            this.tiles = (resume.tiles || []).map((t) => {
+                                const icon = TILE_ICONS[t.icon];
+                                if (!icon) throw new Error(`Tile icon "${t.icon}" is not in TILE_ICONS (index.html)`);
+                                const width = Math.min(icon.aspect * TILE_ICON_HEIGHT, TILE_ICON_MAX_WIDTH);
+                                return { ...t, style: { "--i": `url(${icon.src})`, width: `${width.toFixed(2)}em`, height: `${(width / icon.aspect).toFixed(2)}em` } };
+                            });
+                            this.resume = resume;
+                            this.ready = true;
                         } catch (error) {
                             console.error("Error loading data:", error);
                             this.loadError = `Resume not rendered: ${error.message}`;
                             document.title = `ERROR: ${error.message}`;
                         }
                     },
-
-                    getIconStyle(iconName, options = {}) {
-                        const iconPath = this.icons[iconName];
-                        const iconSize = options.size || 1.5;
-                        return iconPath
-                            ? {
-                                  backgroundImage: `url(${iconPath})`,
-                                  backgroundSize: "contain",
-                                  backgroundRepeat: "no-repeat",
-                                  backgroundPosition: "center",
-                                  display: "inline-block",
-                                  width: `${iconSize}em`,
-                                  height: `${iconSize}em`,
-                                  ...(options.white
-                                      ? { filter: "brightness(0) invert(1)" }
-                                      : {}),
-                              }
-                            : {};
-                    },
-
-                    getResponsibilityLines(responsibility) {
-                        if (
-                            responsibility &&
-                            typeof responsibility === "object"
-                        ) {
-                            if (
-                                Array.isArray(responsibility.details) &&
-                                responsibility.details.length
-                            ) {
-                                return responsibility.details;
-                            }
-
-                            if (responsibility.description) {
-                                return [responsibility.description];
-                            }
-
-                            return [];
-                        }
-
-                        if (
-                            typeof responsibility === "string" &&
-                            responsibility.trim()
-                        ) {
-                            return [responsibility];
-                        }
-
-                        return [];
-                    },
-
-                    getJobTechList(job) {
-                        if (!job || !Array.isArray(job.responsibilities)) {
-                            return [];
-                        }
-
-                        // A variant's explicit chip row replaces the derived one.
-                        if (Array.isArray(job.chips)) {
-                            return job.chips;
-                        }
-
-                        const uniqueTech = [];
-                        const seenTech = new Set();
-
-                        for (const responsibility of job.responsibilities) {
-                            if (
-                                !responsibility ||
-                                typeof responsibility !== "object" ||
-                                !responsibility.tech
-                            ) {
-                                continue;
-                            }
-
-                            const parsedTech = String(responsibility.tech)
-                                .replace(/<[^>]+>/g, "")
-                                .split(",")
-                                .map((tech) => tech.trim())
-                                .filter(Boolean);
-
-                            for (const tech of parsedTech) {
-                                const normalized = tech.toLowerCase();
-                                if (!seenTech.has(normalized)) {
-                                    seenTech.add(normalized);
-                                    uniqueTech.push(tech);
-                                }
-                            }
-                        }
-
-                        return uniqueTech;
-                    },
-
-                    getJobTech(job) {
-                        return this.getJobTechList(job).join(", ");
-                    },
                 };
             }
 
             // Initialize Petite-Vue
-            PetiteVue.createApp().mount();
+            PetiteVue.createApp({ Project }).mount();
         </script>
     </body>
 </html>

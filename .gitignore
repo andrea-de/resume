@@ -1,6 +1,7 @@
 # Ignore all generated resumes
 resume-*.pdf
 resume-*-preview.png
+resume-*-preview-[0-9].png
 
 # Explicitly track the main ones
 !resume.pdf
@@ -28,6 +29,11 @@ resume-*.docx
 variants/*
 !variants/README.md
 !variants/example.json
+!variants/two-page.json
+
+# The earlier two-column design, printed for reference (print-two-column.sh)
+two-column.pdf
+two-column-preview.png
 
 # python-docx for make-plain.sh, created on first run
 .venv/
@@ -35,3 +41,6 @@ __pycache__/
 
 # The Word file converted by LibreOffice, when it is installed (make-plain.sh)
 *-docx-preview.pdf
+
+# Words check-extract.sh refuses in a printed resume (local list)
+forbidden-words.txt

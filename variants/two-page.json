@@ -1,0 +1,244 @@
+{
+  "note": "The two-page cut of the one-column resume, kept for reference (not the default). Print: ./ref-print.sh <code> --variant two-page",
+  "pages": 2,
+  "skills": [
+    {
+      "label": "Languages",
+      "text": "Python, TypeScript, JavaScript, Java, SQL"
+    },
+    {
+      "label": "AI and LLM",
+      "text": "LLM agents, agentic RAG, evals, guardrails, prompt and context engineering, tool calling, MCP, multi-agent orchestration, human-in-the-loop approvals, voice agents, LLM cost controls, ML model serving"
+    },
+    {
+      "label": "AI tools",
+      "text": "Claude Agent SDK, Claude Code, OpenAI Codex, Gemini API, Gemini Live, Agent Client Protocol, Vercel AI SDK"
+    },
+    {
+      "label": "Backend and web",
+      "text": "Node.js, FastAPI, Django, Spring microservices, WebSockets, OAuth 2.1, data pipelines, pandas, PostgreSQL, MongoDB, React, React Native (Expo), Next.js, SvelteKit"
+    },
+    {
+      "label": "Cloud and DevOps",
+      "text": "GCP (Cloud Run, Firebase), AWS, Azure, Docker, Kubernetes, GitHub Actions, Jenkins, CI/CD, Playwright"
+    }
+  ],
+  "tiles": [
+    {
+      "icon": "calendar",
+      "value": "8",
+      "caption": "Years in production"
+    },
+    {
+      "icon": "building",
+      "value": "3",
+      "caption": "Mine sites deployed"
+    },
+    {
+      "icon": "database",
+      "value": "1M+",
+      "caption": "Records per day"
+    },
+    {
+      "icon": "rocket",
+      "value": "9",
+      "caption": "Published apps"
+    },
+    {
+      "icon": "pipeline",
+      "value": "20+",
+      "caption": "Parallel agents"
+    }
+  ],
+  "jobs": {
+    "Advection Software, LLC": {
+      "projects": [
+        {
+          "title": "Agentic Gateway",
+          "time": "2026 - Present",
+          "summary": "One control plane for Claude Code, OpenAI Codex and Gemini coding agents across remote machines.",
+          "link": {
+            "text": "Demo video",
+            "href": "https://www.andreadecandia.com/shorts?video=agentic-gateway"
+          },
+          "sections": [
+            {
+              "label": "Built",
+              "text": "A Node.js supervisor and web app on a private Tailscale network. WebSocket backpressure and compression cut each keystroke from 1,469 bytes to 37, keeping terminals usable at 9% packet loss. A remote MCP server behind its own OAuth 2.1 server (PKCE, rotating refresh tokens, hashed tokens) exposes the same controls as tools."
+            },
+            {
+              "label": "AI",
+              "text": "One interface over three vendors' runtimes: the Claude Agent SDK, Agent Client Protocol (Gemini) and the Codex app-server. Session status is parsed from each tool's local transcripts and databases, at zero token cost. Destructive commands need a second confirmation; unanswered approvals time out as denied."
+            },
+            {
+              "label": "Result",
+              "text": "In daily use: 20+ agents on Linux and macOS are started, steered and approved remotely; sessions survive gateway restarts."
+            }
+          ],
+          "stack": [
+            "Node.js",
+            "tmux",
+            "Tailscale",
+            "MCP SDK",
+            "OAuth 2.1",
+            "Claude Agent SDK",
+            "Agent Client Protocol",
+            "SQLite"
+          ]
+        },
+        "Narretta",
+        {
+          "title": "Voice and chat agent (Gemini Live)",
+          "time": "2026",
+          "summary": "Gemini Live voice and agentic RAG chat on andreadecandia.com. Streaming raw PCM cut time to first audio from 3.5 s to 0.6 s.",
+          "sections": [
+            {
+              "label": "Result",
+              "text": "Role-play evals by LLM tester agents caught hallucinations, now blocked by shared guardrails."
+            }
+          ],
+          "stack": []
+        },
+        {
+          "title": "App creation platform (in development)",
+          "time": "2026",
+          "summary": "Chat-to-app: a tool-calling LLM agent builds, tests and publishes each app in a sandbox.",
+          "sections": [
+            {
+              "label": "Result",
+              "text": "Guardrails: a per-turn step budget and cost ceiling under a fail-closed daily cap."
+            }
+          ],
+          "stack": []
+        },
+        {
+          "title": "Release engineering and store publishing",
+          "time": "2023 - Present",
+          "summary": "18 release pipelines ship Cruffled, Square Swaps, Narretta, Weatherie, Tackry and Section Launcher to both stores.",
+          "sections": [
+            {
+              "label": "Result",
+              "text": "Each release promotes the tested build, never a rebuild, with staged rollout and a halt switch."
+            }
+          ],
+          "stack": []
+        }
+      ]
+    },
+    "Mesa Cloud, Inc.": {
+      "projects": [
+        {
+          "title": "Configuration-based flag-detection service",
+          "time": "2021 - 2022",
+          "summary": "Onboarding a district went from writing code to adding one YAML file, at millions of student records a day.",
+          "sections": [
+            {
+              "label": "Problem",
+              "text": "Checks such as double registrations and missing prerequisites were hand-coded per district, inside a monolith."
+            },
+            {
+              "label": "Built",
+              "text": "A Python and FastAPI service in which each district's rules are a YAML file, with the daily reprocessing run in parallel batches on AWS Elastic Beanstalk."
+            },
+            {
+              "label": "Scale",
+              "text": "Over a dozen districts migrated from code to configuration and half a dozen more onboarded on the new service, across several states."
+            }
+          ],
+          "stack": []
+        },
+        {
+          "title": "Test system, CI/CD and SQL-to-dataframes migration",
+          "time": "2021 - 2022",
+          "sections": [
+            {
+              "label": "Built",
+              "text": "Every flag check rewritten from long-running SQL into pandas and NumPy units run by parallel asynchronous workers. An anonymization pipeline brings production edge cases into CI without exposing student data, in the team's first automated test suite and CI pipeline."
+            },
+            {
+              "label": "Result",
+              "text": "Every rewritten check verified against the old implementation; the migration shipped without regressions."
+            }
+          ]
+        }
+      ]
+    },
+    "Intellisense.io": {
+      "about": "Industrial AI software for mining. Deployed stockpile optimization to 7 stockpiles at 3 Anglo American mine sites.",
+      "projects": [
+        {
+          "title": "Deployment into the client's Azure environment",
+          "time": "2021",
+          "sections": [
+            {
+              "label": "Built",
+              "text": "Docker images and Kubernetes manifests adapted for Anglo American's Azure environment, with their engineers."
+            },
+            {
+              "label": "Result",
+              "text": "Runs inside Anglo American's own Azure cloud, beside the site systems it integrates with."
+            }
+          ]
+        },
+        {
+          "title": "Stockpile site management system",
+          "time": "2020 - 2021",
+          "sections": [
+            {
+              "label": "Built",
+              "text": "Took over and extended the asynchronous Node.js system that manages dumps and reclaims at the sites, integrating the client's site APIs with the predictive-model APIs so every stacking and reclaiming event updates the model live."
+            }
+          ],
+          "summary": "",
+          "stack": []
+        },
+        {
+          "title": "Stockpile model conversion library",
+          "time": "2020",
+          "summary": "Moves 3D stockpile models between the product and Anglo American's systems, for stockpiles of tens of millions of tonnes of ore.",
+          "sections": [
+            {
+              "label": "Built",
+              "text": "A Python library (NumPy, Plotly) converting between incompatible 3D representations without losing tonnage or grade."
+            }
+          ],
+          "stack": []
+        }
+      ]
+    },
+    "Giesecke + Devrient": {
+      "bullets": [
+        "Designed and built a Cucumber and Selenium framework that lets QA staff write browser tests in plain language; it replaced thousands of single-purpose test steps and was adopted across several of the company's projects.",
+        "Developed Java and Spring microservices for high-volume telecom message delivery.",
+        "Headed the Android app for a biometric vehicle access demo, shown live at Mobile World Congress 2019."
+      ],
+      "projects": []
+    },
+    "Aplicaciones En Informática Avanzada": {
+      "bullets": [
+        "Worked directly with clients' project managers; built an industrial analytics tool deployed at a client's factory."
+      ],
+      "projects": [
+        {
+          "title": "Sales forecasting application for Volkswagen Group",
+          "time": "2018",
+          "summary": "Web application around a machine learning sales forecasting model, for a Volkswagen Group regional sales department.",
+          "sections": [
+            {
+              "label": "Built",
+              "text": "Wrapped the data scientists' XGBoost model in a working application: front end, services and visualizations in Python and Django, packaged in Docker Compose. One run gives the sales department many forecast scenarios."
+            }
+          ],
+          "stack": []
+        }
+      ]
+    },
+    "Alps Fund Services, Inc": {
+      "hidden": true
+    }
+  },
+  "additionalProjects": [],
+  "education": {
+    "coursework": ""
+  }
+}

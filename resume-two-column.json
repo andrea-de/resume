@@ -1,0 +1,667 @@
+{
+  "personalInfo": {
+    "name": "Andrea <br>de Candia",
+    "initials": "AD",
+    "title": "Product Engineer",
+    "location": "US National - New York City",
+    "website": "https://www.andreadecandia.com/?utm_source=resume"
+  },
+  "about": "Accelerating product delivery through multi-agent orchestration and AI development harnesses.",
+  "contact": [
+    {
+      "icon": "website-img",
+      "href": "https://www.andreadecandia.com/?utm_source=resume",
+      "text": "andreadecandia.com"
+    },
+    {
+      "icon": "linkedin-img",
+      "href": "https://www.linkedin.com/in/a-decandia",
+      "text": "in/a-decandia"
+    },
+    {
+      "icon": "github-img",
+      "href": "https://github.com/andrea-de",
+      "text": "github.com/andrea-de"
+    },
+    {
+      "icon": "email-img",
+      "href": "mailto:andy.decandia@gmail.com",
+      "text": "andy.decandia@gmail.com"
+    },
+    {
+      "icon": "phone-img",
+      "href": "tel:+12019612208",
+      "text": "+1 (201) 961 2208",
+      "region": "us"
+    },
+    {
+      "icon": "phone-img",
+      "href": "tel:+34617797911",
+      "text": "+34 617 797 911",
+      "region": "eu"
+    }
+  ],
+  "workExperience": [
+    {
+      "jobTitlePrefix": "Founding",
+      "hidePrefix": true,
+      "jobTitle": "Product Engineer",
+      "time": "2023 - Present",
+      "duration": "3 years",
+      "company": "Advection Software, LLC",
+      "department": "",
+      "location": "Remote",
+      "remote": true,
+      "chips": ["TypeScript", "React", "Node.js", "Agent Orchestration", "MCP", "AI Harnesses", "GCP"],
+      "alternates": {
+        "chips": [
+          ["Agent Orchestration", "MCP", "AI Harnesses", "Playwright", "Context Engineering", "GCP"]
+        ]
+      },
+      "responsibilities": [
+        {
+          "scope": "Agent Orchestration",
+          "tech": "<strong>Agent Orchestration, MCP</strong>",
+          "details": [
+            "Direct concurrent AI agents across custom remote gateways to ship features in parallel."
+          ]
+        },
+        {
+          "scope": "Development Harnesses",
+          "tech": "<strong>AI Harnesses, Playwright</strong>",
+          "details": [
+            "Wrap AI agents in headless Playwright harnesses to autonomously build and test code."
+          ],
+          "alternates": [
+            "Wrap AI agents in headless execution harnesses to autonomously build and verify code."
+          ]
+        },
+        {
+          "scope": "Context Engineering",
+          "tech": "<strong>Context Engineering</strong>",
+          "details": [
+            "Architect portable, node-based knowledge networks for decentralized agent context."
+          ]
+        },
+        {
+          "scope": "Full-Lifecycle Delivery",
+          "tech": "<strong>GCP</strong>",
+          "details": [
+            "Ship React Native and TypeScript apps from concept to release on iOS, Android, and web."
+          ],
+          "alternates": [
+            "Deliver and maintain numerous products from concept to release on iOS, Android, and web."
+          ]
+        },
+        {
+          "scope": "Generative AI Engines",
+          "details": [
+            "Build Node.js and TypeScript APIs on Cloud Run that serve LLM-generated media to apps."
+          ],
+          "alternates": [
+            "Build user-facing AI engines synthesizing dynamic media, software, and rich metadata."
+          ]
+        }
+      ],
+      "unifiedScope": "Full-Stack Product Engineering"
+    },
+    {
+      "jobTitle": "Software Engineer",
+      "time": "2021 - 2022",
+      "duration": "12 months",
+      "company": "Mesa Cloud, Inc.",
+      "department": "Student Data Processing",
+      "location": "Austin, TX",
+      "remote": true,
+      "unifiedScope": "Data Infrastructure Engineering",
+      "responsibilities": [
+        {
+          "scope": "High-Volume ETL",
+          "tech": "<strong>Python, FastAPI, PostgreSQL</strong>",
+          "details": [
+            "Architected configurable ETL microservices processing millions of student records."
+          ]
+        },
+        {
+          "scope": "Workflow Parallelization",
+          "tech": "<strong>SQL, numpy, pandas</strong>",
+          "details": [
+            "Parallelized monolithic workflows using asynchronous workers for horizontal scaling."
+          ]
+        },
+        {
+          "scope": "Cloud Infrastructure",
+          "tech": "<strong>AWS</strong>",
+          "details": [
+            "Orchestrated scalable environments with Elastic Beanstalk and network policies."
+          ]
+        },
+        {
+          "scope": "Production-Parity Testing",
+          "tech": "<strong>Python</strong>",
+          "details": [
+            "Developed data anonymization pipelines to capture production edge cases for CI."
+          ]
+        }
+      ]
+    },
+    {
+      "jobTitle": "Staff Software Engineer",
+      "time": "2020 - 2021",
+      "duration": "18 months",
+      "company": "Intellisense.io",
+      "department": "Earth Mining Analytics",
+      "location": "Cambridge, UK",
+      "remote": true,
+      "unifiedScope": "Industrial Systems Engineering",
+      "responsibilities": [
+        {
+          "scope": "System Interoperability",
+          "tech": "<strong>Node.js, Docker</strong>",
+          "details": [
+            "Developed asynchronous services to bridge industrial site events with predictive models."
+          ]
+        },
+        {
+          "scope": "Complex Spatial Analytics",
+          "tech": "<strong>Python, Plotly</strong>",
+          "details": [
+            "Wrote library for volumetric composition transformations across disparate spatial models."
+          ]
+        },
+        {
+          "scope": "Strategic Planning",
+          "details": [
+            "Led technical planning and roadmap delivery with internal and external stakeholders."
+          ]
+        },
+        {
+          "scope": "Collaborative Delivery",
+          "tech": "<strong>Docker, Kubernetes, Azure</strong>",
+          "details": [
+            "Managed containerized artifact delivery and technical synchronizations with client teams."
+          ]
+        }
+      ]
+    },
+    {
+      "jobTitle": "Full Stack Engineer",
+      "time": "2018 - 2020",
+      "duration": "18 months",
+      "company": "Giesecke + Devrient",
+      "department": "Research and Development",
+      "location": "Barcelona, Spain",
+      "remote": true,
+      "responsibilities": [
+        {
+          "scope": "Distributed Systems",
+          "tech": "<strong>Java, Spring, Angular</strong>",
+          "details": [
+            "Developed microservices to orchestrate high-volume telecom message delivery."
+          ]
+        },
+        {
+          "scope": "QA Automation Framework",
+          "tech": "<strong>Cucumber, Selenium, CI/CD</strong>",
+          "details": [
+            "Architected custom BDD frameworks with proprietary registry and reporting integrations."
+          ]
+        },
+        {
+          "scope": "HMI Engineering",
+          "tech": "<strong>Android</strong>",
+          "details": [
+            "Led development of vehicle HMI prototypes for secure mobility showcased at MWC 2019."
+          ]
+        },
+        {
+          "scope": "Hardware Integration",
+          "tech": "<strong>Java</strong>",
+          "details": [
+            "Co-developed hardware-integration library for biometric vehicle authentication."
+          ]
+        }
+      ],
+      "unifiedScope": "Secure Mobility Platforms"
+    },
+    {
+      "jobTitle": "Junior Software Developer",
+      "time": "2018",
+      "duration": "6 months",
+      "company": "Aplicaciones En Inform\u00e1tica Avanzada",
+      "department": "Data Analytics Innovations",
+      "location": "Sant Cugat, Spain",
+      "remote": false,
+      "unifiedScope": "Applied Data Systems",
+      "responsibilities": [
+        {
+          "scope": "Model Orchestration",
+          "tech": "<strong>Python, Django, Docker</strong>",
+          "details": [
+            "Architected containerized services to orchestrate and deploy predictive model runs."
+          ]
+        },
+        {
+          "scope": "Data Extrapolation",
+          "tech": "<strong>Python, numpy, pandas</strong>",
+          "details": [
+            "Developed data extrapolation logic to map user configurations to model inputs."
+          ]
+        },
+        {
+          "scope": "Bioscience Analytics",
+          "tech": "<strong>Java, JSP</strong>",
+          "details": [
+            "Built UI systems and automated document generation for bioscience analytics tools."
+          ]
+        },
+        {
+          "scope": "Data Visualization",
+          "tech": "<strong>D3, Plotly</strong>",
+          "details": [
+            "Designed reusable visualization components for application UIs and data reporting."
+          ]
+        }
+      ]
+    },
+    {
+      "jobTitle": "Senior Mutual Fund Accountant",
+      "time": "2012 - 2015",
+      "duration": "3 years",
+      "company": "Alps Fund Services, Inc",
+      "department": "Mutual Fund Services",
+      "location": "Denver, Colorado",
+      "remote": false,
+      "hidden": false,
+      "responsibilities": [
+        {
+          "scope": "Fund NAV Operations",
+          "details": [
+            "Reconciled daily activity for daily mutual fund NAV calculations."
+          ]
+        },
+        {
+          "scope": "Process Automation",
+          "details": [
+            "Implemented automated workflows for Bloomberg terminal-driven operations."
+          ]
+        }
+      ]
+    }
+  ],
+  "skillsLine": "TypeScript, JavaScript, React, Next.js, Node.js, Python, Java, SQL, LLM APIs, GCP, AWS",
+  "methodologies": [
+    "Scrum Agile CI/CD",
+    "Microservices Architecture",
+    "Test Driven Development",
+    "Event Driven Architecture"
+  ],
+  "education": {
+    "school": "Rutgers University",
+    "year": "2011",
+    "degrees": [
+      "Bachelor of Economics",
+      "Bachelor of Political Science"
+    ],
+    "description": "Advanced math and statistical modeling with completed engineering core requirements"
+  },
+  "otherActivities": [
+    "Teaching",
+    "Tennis, Skiing, Sailing, Windsurfing",
+    "Language Study"
+  ],
+  "technologies": {
+    "primary": [
+      "Typescript",
+      "Node.js",
+      "React",
+      "Python",
+      "Java",
+      "Docker",
+      "GCP",
+      "AWS",
+      "Flutter"
+    ],
+    "detailed": {
+      "node": [
+        "Typescript",
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "python": [
+        "Python",
+        "MongoDB",
+        "Django",
+        "Plotly"
+      ],
+      "java": [
+        "Java",
+        "Spring",
+        "Selenium",
+        "Android"
+      ],
+      "devops": [
+        "Amazon Web Services",
+        "Docker",
+        "Kubernetes",
+        "Flutter"
+      ]
+    }
+  },
+  "projects": [
+    {
+      "title": "Weather App",
+      "name": "Weatherie",
+      "url": "https://weatherie.com",
+      "platforms": ["apple-white", "android-white"],
+      "hidden": false
+    },
+    {
+      "title": "Word Puzzle",
+      "name": "Cruffled",
+      "url": "https://cruffled.com",
+      "platforms": ["apple-white", "android-white"],
+      "hidden": false
+    },
+    {
+      "title": "Audio Platform",
+      "name": "Narretta",
+      "url": "https://narretta.com",
+      "platforms": ["apple-white", "android-white"],
+      "hidden": false
+    },
+    {
+      "title": "Puzzle",
+      "name": "Square Swaps",
+      "url": "https://squareswaps.com",
+      "platforms": ["apple-white", "android-white"],
+      "hidden": false
+    }
+  ],
+  "stats": {
+    "heading": "Products",
+    "items": [
+      { "id": "android", "icon": "android-white", "value": "6", "caption": "Android", "label": "6 Android apps on Google Play" },
+      { "id": "ios", "icon": "apple-white", "value": "4", "caption": "iOS", "label": "4 iOS apps on the App Store, 2 live and 2 in review" },
+      { "id": "steam", "icon": "steam-white", "value": "0", "caption": "Steam", "label": "Apps live on Steam" },
+      { "id": "web", "icon": "globe-white", "value": "15", "caption": "Web", "label": "15 live websites and web apps" },
+      { "id": "cicd", "icon": "cicd-white", "value": "18", "caption": "CI/CD", "label": "18 live CI/CD release pipelines" },
+      { "id": "soon", "icon": "rocket-white", "value": "4", "caption": "Coming soon", "label": "4 more products coming soon" }
+    ]
+  },
+  "selectedWork": [
+    {
+      "page": 2,
+      "title": "Agentic Gateway",
+      "company": "Advection Software",
+      "time": "Jun 2026 - Present",
+      "summary": "One control plane for Claude Code, OpenAI Codex and Gemini coding agents across remote machines.",
+      "link": {
+        "text": "Demo video",
+        "href": "https://www.andreadecandia.com/shorts?video=agentic-gateway"
+      },
+      "sections": [
+        {
+          "label": "Problem",
+          "text": "No vendor tool shows which agent sessions are working, waiting for approval or stopped across machines."
+        },
+        {
+          "label": "Built",
+          "text": "A Node.js supervisor and web app on a private Tailscale network. WebSocket backpressure and compression cut each keystroke from 1,469 bytes to 37, keeping terminals usable at 9% packet loss. A remote MCP server behind its own OAuth 2.1 server (PKCE, rotating refresh tokens, hashed tokens) exposes the same controls as tools."
+        },
+        {
+          "label": "AI",
+          "text": "One interface over three vendors' runtimes: the Claude Agent SDK, Agent Client Protocol (Gemini) and the Codex app-server. Session status is parsed from each tool's local transcripts and databases, at zero token cost. Destructive commands need a second confirmation; unanswered approvals time out as denied."
+        },
+        {
+          "label": "Result",
+          "text": "In daily use: 20+ agents on Linux and macOS are started, steered and approved remotely; sessions survive gateway restarts."
+        }
+      ],
+      "stack": [
+        "Node.js",
+        "tmux",
+        "Tailscale",
+        "MCP SDK",
+        "OAuth 2.1",
+        "Claude Agent SDK",
+        "Agent Client Protocol",
+        "SQLite"
+      ]
+    },
+    {
+      "page": 2,
+      "title": "Stockpile model integration for Anglo American",
+      "company": "Intellisense.io",
+      "time": "Apr 2020 - Oct 2021",
+      "summary": "Stockpile optimization deployed to Anglo American mine sites across continents.",
+      "sections": [
+        {
+          "label": "Problem",
+          "text": "The product and the client's systems represented the 3D shape of a stockpile in incompatible ways. Data had to move between the two without losing tonnage or grade."
+        },
+        {
+          "label": "Built",
+          "text": "A Python library that converts between the two spatial models in both directions. Asynchronous Node.js services that linked the client's site APIs to the predictive-model APIs, so stacking and reclaiming events updated the model live. Docker images and Kubernetes manifests adapted for the client's deployment."
+        },
+        {
+          "label": "Role",
+          "text": "Owned the library, services, infrastructure and delivery. Planned with the company's data scientists how their models were served, and worked directly with the client's engineers and project managers."
+        },
+        {
+          "label": "Scale",
+          "text": "Stockpiles of tens of millions of tonnes of ore, with millions of tonnes stacked and reclaimed each year."
+        }
+      ],
+      "stack": [
+        "Python",
+        "NumPy",
+        "Plotly",
+        "Node.js",
+        "MongoDB",
+        "Docker",
+        "Kubernetes",
+        "Azure"
+      ]
+    },
+    {
+      "page": 2,
+      "title": "Flag-detection service for school district data",
+      "company": "Mesa Cloud, Inc.",
+      "time": "Oct 2021 - Sep 2022",
+      "summary": "Re-architecture of the platform's flagship feature, from SQL inside a monolith to a Python service configured per district.",
+      "sections": [
+        {
+          "label": "Problem",
+          "text": "Checks for cases such as double registrations and missing prerequisites were hand-written for each district, so each new district needed code."
+        },
+        {
+          "label": "Built",
+          "text": "A Python service in which each district's rules are a YAML file. Every flag check rewritten from SQL into pandas and NumPy, with the daily reprocessing run in parallel batches on AWS Elastic Beanstalk. Built the team's first test pipelines, on anonymized production data."
+        },
+        {
+          "label": "Scale",
+          "text": "About 20 districts across several states. Millions of student records reprocessed each day."
+        }
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "pandas",
+        "NumPy",
+        "PostgreSQL",
+        "YAML",
+        "AWS Elastic Beanstalk",
+        "RDS"
+      ]
+    },
+    {
+      "page": 2,
+      "title": "Narretta",
+      "company": "Advection Software",
+      "time": "Jul - Oct 2026",
+      "summary": "Narrates a photographed picture book in the reader's language. Live on both stores in 177 countries.",
+      "link": {
+        "text": "narretta.com",
+        "href": "https://narretta.com"
+      },
+      "sections": [
+        {
+          "label": "Built",
+          "text": "Expo app and Node.js API on Cloud Run, a RevenueCat credit ledger, and 483 server tests gating each deploy."
+        },
+        {
+          "label": "AI",
+          "text": "Gemini pipeline: page transcription, translation and text-to-speech. The speech model read its own prompt aloud in 19 of 60 takes; separating direction from page text fixed it, verified by an eval across every language. Benchmarking cut time to first page audio from 26 s to 15 s. Token metering found speech billed 28% above the published rate."
+        },
+        {
+          "label": "Result",
+          "text": "Thousands of pages narrated, in 139 languages, at about $0.18 a book."
+        }
+      ],
+      "stack": [
+        "TypeScript",
+        "Expo",
+        "React Native",
+        "Node.js",
+        "Cloud Run",
+        "Firebase",
+        "Gemini API",
+        "FFmpeg",
+        "RevenueCat"
+      ]
+    },
+    {
+      "page": 3,
+      "title": "Voice and chat agent (Gemini Live)",
+      "company": "andreadecandia.com",
+      "time": "Sep - Oct 2026",
+      "summary": "Live voice and chat agent on andreadecandia.com. Streaming raw PCM cut time to first audio from 3.5 s to 0.6 s.",
+      "sections": [
+        {
+          "label": "Built",
+          "text": "Voice loads the whole knowledge base into a Gemini Live session, and the browser connects straight to the model on a single-use token. Microphone gating during playback stops echo from making the model interrupt itself. Text chat is agentic RAG: a capped tool-calling loop retrieves notes."
+        },
+        {
+          "label": "Result",
+          "text": "Role-play evals by LLM tester agents caught hallucinations, now blocked by shared guardrails."
+        }
+      ],
+      "stack": [
+        "SvelteKit",
+        "Vercel",
+        "Gemini Live API",
+        "Web Audio",
+        "SSE"
+      ]
+    },
+    {
+      "page": 3,
+      "title": "Release engineering and store publishing",
+      "company": "Advection Software",
+      "time": "2023 - Present",
+      "summary": "18 release pipelines ship Cruffled, Square Swaps, Narretta, Weatherie, Tackry and Section Launcher to both stores.",
+      "sections": [
+        {
+          "label": "Built",
+          "text": "GitHub Actions on a self-hosted Mac runner builds, signs and uploads each release after a preflight check for version conflicts. Listings and prices go out via the store APIs."
+        },
+        {
+          "label": "AI",
+          "text": "A coding agent took a finished build to working test purchases on both stores in about a day. It never holds store credentials: console-only steps run in a pre-authenticated browser."
+        },
+        {
+          "label": "Result",
+          "text": "Each release promotes the tested build, never a rebuild, with staged rollout and a halt switch."
+        }
+      ],
+      "stack": [
+        "GitHub Actions",
+        "Xcode",
+        "Gradle",
+        "App Store Connect API",
+        "Google Play Developer API",
+        "Playwright"
+      ]
+    },
+    {
+      "page": 3,
+      "title": "App creation platform (in development)",
+      "company": "Advection Software",
+      "time": "2026",
+      "summary": "Chat-to-app: a tool-calling LLM agent builds, tests and publishes each app in a sandbox.",
+      "sections": [
+        {
+          "label": "Built",
+          "text": "Each build request runs in an autoscaling serverless function: it unpacks the app into a throwaway Git workspace, a Gemini agent edits files through tool calls, the result is run headlessly, versioned and published, and the workspace is deleted. Published apps run in a sandboxed iframe with an opaque origin and a Content Security Policy."
+        },
+        {
+          "label": "Result",
+          "text": "Guardrails: a per-turn step budget and cost ceiling under a fail-closed daily cap. Stateless builds scale horizontally."
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "Cloud Functions",
+        "Firestore",
+        "Gemini",
+        "Vercel AI SDK",
+        "Playwright"
+      ]
+    },
+    {
+      "page": 3,
+      "title": "Test automation framework for telecom platforms",
+      "company": "Giesecke + Devrient",
+      "time": "2019 - 2020",
+      "summary": "Lets QA staff write browser tests in plain language; replaced thousands of single-purpose test steps.",
+      "sections": [
+        {
+          "label": "Problem",
+          "text": "Every new test case needed a hand-coded step."
+        },
+        {
+          "label": "Built",
+          "text": "Designed and built a Cucumber and Selenium framework mapping plain-language steps to browser actions, integrated with the company's test registry and reporting tool. Led the test suite's migration onto it."
+        },
+        {
+          "label": "Result",
+          "text": "Adopted across several of the company's projects and run in Jenkins CI."
+        }
+      ],
+      "stack": [
+        "Java",
+        "Cucumber",
+        "Selenium",
+        "Spring",
+        "Angular",
+        "Jenkins",
+        "CI/CD"
+      ]
+    },
+    {
+      "page": 3,
+      "title": "Biometric vehicle access demo for Mobile World Congress",
+      "company": "Giesecke + Devrient",
+      "time": "2018 - 2019",
+      "summary": "In-vehicle Android app with fingerprint sign-in, shown on the company's stand at MWC 2019.",
+      "sections": [
+        {
+          "label": "Built",
+          "text": "Headed the Android app: driver enrolment and management, and an in-car media player. Integrated the fingerprint sensor through a Java serial-communication library built with the company's hardware subsidiary."
+        },
+        {
+          "label": "Result",
+          "text": "Refined with a UX designer and demonstrated live to visitors at MWC 2019 in Barcelona."
+        }
+      ],
+      "stack": [
+        "Android",
+        "Java",
+        "Serial communication",
+        "Hardware integration"
+      ]
+    }
+  ]
+}

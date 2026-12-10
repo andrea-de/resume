@@ -1,23 +1,29 @@
 """Read a printed resume back the way software does and compare it with the data.
 
-    python3 tools/check_extract.py <file.pdf|file.docx> [--plain] [--region us|eu]
+    python3 tools/check_extract.py <file.pdf|file.docx> [--plain] [--region us|eu] [--lead <name>]
                                    [--variant <name>] [--location <text>] [--code <code>]
 
 Designed PDF (default): fails (exit 1) when
-  - it is not exactly one page
-  - the email, phone, LinkedIn or GitHub address is not found whole in the text
-    (pdftotext -raw; the default and -layout modes are checked too, as warnings)
-  - the name is not in the first lines
-  - a job's header, scope, bullets and chip row are not one contiguous run, in order
-  - a bullet, a chip row, a contact row or the Skills line wraps onto a second line, or
-    the sidebar's about text takes more than 4 lines
+  - the page count is not the expected one (3; a variant's "pages" says otherwise)
+  - the name is not in the first lines, or the title line is not whole on one line
+  - the email, phone, website, LinkedIn or GitHub address or the citizenship line is not
+    found whole in the text (pdftotext -raw; the default and -layout modes are checked
+    too, as warnings), or the other region's phone number is in it
+  - the body does not read as one run in document order: Summary, Skills, then every
+    employer with its about line, bullets and projects (title, years, summary, each
+    labelled line, Tech), Additional projects, Education. The first place where the
+    text departs from the data is shown.
+  - the stat tiles are missing or out of order
   - a location was asked for and is missing, or text a variant replaced is still there
---plain (the single-column PDF) and .docx: the same content checks, without the layout ones.
+  - a word the resume must never carry is in the text (forbidden-words.txt)
+--plain (the single-column PDF) and .docx: the same content and order checks on their
+own layout, without the page count.
 
 Needs only pdftotext and pdfinfo (poppler-utils). About 0.2 s.
 """
 import argparse
 import os
+import pathlib
 import re
 import subprocess
 import sys
@@ -27,11 +33,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import resume_data
 
 NAME_WITHIN = 3  # the name must be inside the first lines of text
-ABOUT_MAX_LINES = 4
+# Words the resume must never carry, whatever the data says (case-insensitive, whole words):
+# one per line in forbidden-words.txt beside the scripts, a local file that is not committed.
+_WORDS = pathlib.Path(__file__).resolve().parent.parent / "forbidden-words.txt"
+FORBIDDEN = (
+    [w.strip() for w in _WORDS.read_text(encoding="utf-8").splitlines() if w.strip() and not w.startswith("#")]
+    if _WORDS.exists()
+    else []
+)
 
 
 def squash(text):
-    """One line, single spaces, no bullet glyphs, lowercase (scopes print in capitals)."""
+    """One line, single spaces, no bullet glyphs, lowercase (labels print in capitals)."""
     return re.sub(r"\s+", " ", text.replace("•", " ")).strip().lower()
 
 
@@ -57,6 +70,45 @@ def docx_text(path):
     return "\n".join(lines), extras
 
 
+def project_parts(p, designed):
+    """One project's texts in reading order, as the designed PDF or the plain files print it."""
+    link = p["link"]["text"] if p["link"] else ""
+    if designed:
+        head = [p["title"] + (f' · {p["company"]}' if p["company"] else ""), p["time"]]
+        lines = [f"{label} {text}" for label, text in p["sections"]]
+        tech = "Tech " + ", ".join(p["stack"]) if p["stack"] else ""
+    else:
+        head = [" | ".join(x for x in (p["title"], p["company"], p["time"]) if x)]
+        lines = [f"{label}: {text}" for label, text in p["sections"]]
+        tech = "Tech: " + ", ".join(p["stack"]) if p["stack"] else ""
+    return [*head, " ".join(x for x in (p["summary"], link) if x), *lines, tech]
+
+
+def body_parts(data, designed):
+    """(what it is, text) for everything from Summary to the end, in reading order."""
+    parts = [("the Summary heading", "Summary"), ("the summary", data["summary"]), ("the Skills heading", "Skills")]
+    parts += [(f"skills line {label}", f"{label}: {text}") for label, text in data["skills"]]
+    parts.append(("the Experience heading", "Experience"))
+    for job in data["jobs"]:
+        who = f'{job["title"]}, {job["company"]}'
+        if designed:
+            parts.append((f"header of {who}", f'{who} {job["time"]}'))
+        else:
+            parts += [(f"title of {who}", job["title"]), (f"company and years of {who}", f'{job["company"]} | {job["time"]}')]
+        parts.append((f"about line of {who}", job["about"]))
+        parts += [(f"bullet of {who}", b) for b in job["bullets"]]
+        for p in job["projects"]:
+            parts += [(f'project "{p["title"]}" ({job["company"]})', x) for x in project_parts(p, designed)]
+    if data["additionalProjects"]:
+        parts.append(("the Additional projects heading", "Additional projects"))
+        for p in data["additionalProjects"]:
+            parts += [(f'additional project "{p["title"]}"', x) for x in project_parts(p, designed)]
+    ed = data["education"]
+    parts += [("the Education heading", "Education"), ("the school", ed["school"]),
+              ("the degrees", (" · " if designed else ", ").join(ed["degrees"])), ("the coursework line", ed["coursework"])]
+    return [(what, squash(text)) for what, text in parts if text]
+
+
 def check(path, data, plain, is_docx):
     errors, warnings = [], []
     extras = []
@@ -72,26 +124,33 @@ def check(path, data, plain, is_docx):
     if designed:
         info = subprocess.run(["pdfinfo", path], capture_output=True, text=True, check=True).stdout
         pages = int(re.search(r"^Pages:\s+(\d+)", info, flags=re.M).group(1))
-        if pages != 1:
-            errors.append(f"{pages} pages (must be exactly 1)")
+        if pages != data["pages"]:
+            errors.append(f'{pages} pages (must be exactly {data["pages"]})')
 
-    # Name at the top
+    # Name at the top, then the title line
     top = squash(" ".join(lines[:NAME_WITHIN]))
     if squash(data["name"]) not in top:
         errors.append(f'the name "{data["name"]}" is not in the first {NAME_WITHIN} lines of text (they read: {" / ".join(lines[:NAME_WITHIN])})')
+    if squash(data["titleLine"]) not in flat:
+        errors.append(f'the title line is not in the text: {data["titleLine"]}')
+    elif data["titleLine"] not in lines:
+        errors.append(f'the title line is not whole on one line: {data["titleLine"]}')
 
-    # Contacts: whole, as text
+    # Contacts: whole, as text; one phone number only
     contacts = dict(data["contacts"])
     expected = {k: contacts[k]["text"] for k in ("email", "phone", "linkedin", "github") if k in contacts}
     if "website" in contacts:
         expected["website"] = contacts["website"]["text"] if designed else contacts["website"].get("plain", contacts["website"]["text"])
+    if data["citizenship"]:
+        expected["citizenship"] = data["citizenship"]
     if data["location"]:
         expected["location"] = data["location"]
     for kind, value in expected.items():
         if squash(value) not in flat:
             errors.append(f"{kind} not found as text: {value}")
-        elif designed and value not in lines:
-            errors.append(f"{kind} is not alone on one line (wrapped or merged): {value}")
+    for phone in data["otherPhones"]:
+        if squash(phone) in flat:
+            errors.append(f"the other region's phone number is in the text: {phone}")
     if not is_docx:
         for mode in ((), ("-layout",)):
             other = squash(pdf_text(path, *mode))
@@ -99,64 +158,43 @@ def check(path, data, plain, is_docx):
                 if kind in expected and squash(expected[kind]) not in other:
                     warnings.append(f'{kind} not found whole with pdftotext {" ".join(mode) or "(default mode)"}')
 
-    # Jobs: header, scope, bullets, chips as one contiguous run, in order
-    position = 0
-    for job in data["jobs"]:
-        if designed:
-            block = [job["title"], job["company"], job["time"], job["scope"], *job["bullets"], " ".join(job["chips"])]
-        else:
-            block = [job["title"], " | ".join(x for x in (job["company"], job["time"]) if x), job["scope"], *job["bullets"],
-                     "Tech: " + ", ".join(job["chips"]) if job["chips"] else ""]
-        want = squash(" ".join(x for x in block if x))
-        at = flat.find(want, position)
-        label = f'{job["title"]}, {job["company"]}'
-        if at < 0:
-            if flat.find(want) >= 0:
-                errors.append(f"job out of order: {label}")
+    # Stat tiles (designed PDF only), in order
+    if designed:
+        position = 0
+        for value, caption in data["tiles"]:
+            at = flat.find(squash(f"{value} {caption}"), position)
+            if at < 0:
+                errors.append(f"stat tile missing or out of order: {value} {caption}")
             else:
-                missing = [b for b in job["bullets"] if squash(b) not in flat]
-                detail = f"{len(missing)} bullet(s) not found, first: {missing[0]}" if missing else "its header, bullets and chips are all there but not contiguous"
-                errors.append(f"job not read as one block: {label} ({detail})")
-        else:
-            position = at + len(want)
-        if designed:
-            for bullet in job["bullets"]:
-                if bullet not in lines and squash(bullet) in flat:
-                    errors.append(f"bullet wraps onto a second line ({len(bullet)} characters): {bullet}")
-            chips = " ".join(job["chips"])
-            if chips and chips not in lines and squash(chips) in flat:
-                errors.append(f"chip row wraps ({len(job['chips'])} chips, {sum(map(len, job['chips']))} characters): {label}")
+                position = at
 
-    # Skills
-    if designed and data["skillsLine"]:
-        skills = f'Skills: {data["skillsLine"]}'
-        if squash(skills) not in flat:
-            errors.append("the Skills line is not in the text")
-        elif skills not in lines:
-            errors.append(f"the Skills line wraps ({len(skills)} characters)")
-    if not designed:
-        skills = ", ".join(resume_data.all_skills(data))
-        if skills and squash(skills) not in flat:
-            errors.append("the Skills list is not in the text")
-
-    # About: at most 4 lines in the sidebar (compared without spaces: it may break at a hyphen)
-    if designed and data["about"]:
-        tight = lambda t: re.sub(r"\s+", "", t).lower()
-        about = tight(data["about"])
-        start = next((i for i, l in enumerate(lines) if about.startswith(tight(l))), None)
-        count, joined = 0, ""
-        while start is not None and joined != about and about.startswith(joined) and start + count < len(lines):
-            joined += tight(lines[start + count])
-            count += 1
-        if joined != about:
-            errors.append("the about text is not in the text as one run")
-        elif count > ABOUT_MAX_LINES:
-            errors.append(f"the about text takes {count} lines (max {ABOUT_MAX_LINES})")
+    # The body: one contiguous run, in document order
+    parts = body_parts(data, designed)
+    want = " ".join(text for _, text in parts)
+    start = flat.find(parts[0][1] + " " + parts[1][1][:40])
+    if start < 0:
+        errors.append("the Summary section is not in the text")
+    elif not flat.startswith(want, start):
+        position = start
+        for what, part in parts:
+            if flat.startswith(part, position):
+                position += len(part) + 1
+                continue
+            reads = flat[position:position + 90]
+            where = "missing from the text" if part not in flat else "in the text, but not at this place"
+            errors.append(f"the text stops following the data at {what} ({where}).\n      expected: {part[:90]}\n      reads:    {reads}")
+            break
+    elif designed and flat[start + len(want):].strip():
+        errors.append(f"text after the end of the resume: {flat[start + len(want):][:90]}")
 
     # A variant's replaced text must be gone
     for old in data["replaced"]:
         if squash(old) in flat:
             errors.append(f"text the variant replaces is still in the file: {old}")
+
+    for word in FORBIDDEN:
+        if re.search(rf"\b{re.escape(word)}\b", text, flags=re.I):
+            errors.append(f'the text contains "{word}", which the resume never carries')
 
     return errors, warnings
 
@@ -170,7 +208,8 @@ if __name__ == "__main__":
     data = resume_data.load_from_args(args)
     if not os.path.exists(args.file):
         sys.exit(f"Error: {args.file} not found")
-    errors, warnings = check(args.file, data, args.plain, args.file.lower().endswith(".docx"))
+    is_docx = args.file.lower().endswith(".docx")
+    errors, warnings = check(args.file, data, args.plain, is_docx)
     for w in warnings:
         print(f"  warning: {w}")
     if errors:
@@ -178,5 +217,6 @@ if __name__ == "__main__":
         for e in errors:
             print(f"  - {e}")
         sys.exit(1)
-    layout = "" if args.plain or args.file.lower().endswith(".docx") else ", one page, nothing wrapped"
-    print(f"Extraction check OK: {os.path.basename(args.file)} (name, contacts, {len(data['jobs'])} jobs in order{layout})")
+    count = sum(len(j["projects"]) for j in data["jobs"]) + len(data["additionalProjects"])
+    layout = "" if args.plain or is_docx else f', {data["pages"]} pages'
+    print(f"Extraction check OK: {os.path.basename(args.file)} (name, title line, contacts, {len(data['jobs'])} employers and {count} projects in document order{layout})")

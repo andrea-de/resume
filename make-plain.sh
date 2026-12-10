@@ -1,9 +1,9 @@
 #!/bin/bash
-# make-plain.sh <name> [--region us|eu] [--variant <name>] [--location <text>] [--code <code>]
+# make-plain.sh <name> [--region us|eu] [--lead <name>] [--variant <name>] [--location <text>] [--code <code>]
 #
-# The plain single-column versions of the resume, for systems that read resumes badly in
-# two columns or ask for Word: <name>.docx and <name>-plain.pdf, from the same resume.json
-# (and region, variant, location) as the designed PDF. print.sh and ref-print.sh run it
+# The plain versions of the resume, for systems that ask for Word or read a designed PDF
+# badly: <name>.docx and <name>-plain.pdf, from the same resume.json (and region, lead,
+# variant, location) as the designed PDF, with the same texts in the same order. print.sh and ref-print.sh run it
 # after every print; it also runs alone, e.g. ./make-plain.sh resume
 #
 # No Microsoft software: the Word file is written with python-docx, in a
@@ -12,7 +12,7 @@
 
 NAME=$1
 if [ -z "$NAME" ] || [[ "$NAME" == -* ]]; then
-    echo "Usage: ./make-plain.sh <name> [--region us|eu] [--variant <name>] [--location <text>] [--code <code>]"
+    echo "Usage: ./make-plain.sh <name> [--region us|eu] [--lead <name>] [--variant <name>] [--location <text>] [--code <code>]"
     exit 1
 fi
 shift
